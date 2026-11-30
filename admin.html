@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Organizer · Snake Challenge</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="top"><a href="/">SNAKE CHALLENGE</a><span class="pill">ADMIN</span></header>
+  <section class="panel">
+    <h1>Organizer dashboard</h1>
+    <p>Share the player link or QR code, then start the shared 60-second round.</p>
+    <label>Admin password</label><input id="password" type="password" placeholder="Enter admin password">
+    <div class="actions"><button id="start" class="btn">START 60-SECOND ROUND</button><button id="reset" class="btn secondary">RESET</button></div>
+    <p id="status" class="hint">Competition is waiting.</p>
+    <div class="share">
+      <div><b>Player link</b><input id="playerUrl" readonly></div>
+      <button id="copy" class="btn secondary">COPY LINK</button>
+      <div id="qrcode"></div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="stats"><div><small>STATUS</small><strong id="phase">WAITING</strong></div><div><small>PLAYERS</small><strong id="count">0</strong></div><div><small>TIME LEFT</small><strong id="time">--</strong></div></div>
+    <h2>Leaderboard</h2><ol id="leaderboard" class="leaderboard"><li>No players yet.</li></ol>
+  </section>
+  <footer>Keep this page open while the competition is running.</footer>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/admin.js"></script>
+</body></html>
